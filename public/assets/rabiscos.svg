@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 440" width="448" height="440" fill="none" stroke="#bfe3ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="star"><path d="M0-13Q1-1 11 0 1 1 0 13-2 1-11 0-2-2 0-13Z"/></g>
+    <g id="mic"><rect x="-7" y="-22" rx="7" width="14" height="27"/><path d="M-13-5v4C-13 15 13 15 13-1v-4M0 12v8m-7 0H7"/></g>
+    <g id="ch"><path d="M-21 18l4-11C-32-26 20-31 21-4c0 14-12 23-28 18Z"/><path d="M-10-2h1m8 0h1m8 0h1" stroke-width="4"/></g>
+    <g id="zap"><path d="M3-20-13 3h11l-4 17L14-6H3Z"/></g>
+    <g id="hrt"><path d="M0 14C-40-12-8-24 0-10 14-25 35-9 0 14Z"/></g>
+    <g id="plane"><path d="M-21-4 21-16 4 18l-6-16ZM-2 2l20-16M0 7l-7 7 1-13"/></g>
+    <g id="face"><circle r="20"/><path d="M-12-5l5 2-5 1M10-6L5-4l6 1M-12 4Q0 6 12 2C8 17-8 15-12 4Z"/></g>
+    <g id="wave"><path d="M-18 0v1m6-6V5m6-17v24M0-5V5m6-14V9m6-13v8m6-4v1" stroke-width="3"/></g>
+    <g id="cross"><path d="M-5-5 5 5m0-10L-5 5"/></g>
+  </defs>
+  <use href="#mic" transform="translate(47 55) rotate(27)"/>
+  <use href="#star" transform="translate(120 81)"/>
+  <use href="#ch" transform="translate(186 38) rotate(-18)"/>
+  <use href="#cross" transform="translate(269 55)"/>
+  <use href="#plane" transform="translate(346 59) rotate(-16)"/>
+  <circle cx="424" cy="32" r="4"/>
+  <use href="#face" transform="translate(398 132) rotate(17)"/>
+  <use href="#wave" transform="translate(283 143) rotate(-25)"/>
+  <use href="#zap" transform="translate(189 119) rotate(8)"/>
+  <use href="#hrt" transform="translate(92 149) rotate(-14)"/>
+  <use href="#cross" transform="translate(20 135) rotate(17)"/>
+  <use href="#ch" transform="translate(45 239) rotate(18)"/>
+  <circle cx="120" cy="225" r="5"/>
+  <use href="#face" transform="translate(180 206) rotate(-20)"/>
+  <use href="#star" transform="translate(242 239) rotate(13)"/>
+  <use href="#mic" transform="translate(322 213) rotate(-29)"/>
+  <use href="#cross" transform="translate(410 213) rotate(-33)"/>
+  <use href="#hrt" transform="translate(391 278) rotate(21)"/>
+  <use href="#ch" transform="translate(279 317) rotate(12)"/>
+  <use href="#cross" transform="translate(198 291) rotate(12)"/>
+  <use href="#plane" transform="translate(107 302) rotate(14)"/>
+  <use href="#star" transform="translate(21 341) rotate(-17)"/>
+  <use href="#wave" transform="translate(84 393) rotate(12)"/>
+  <circle cx="150" cy="362" r="3"/>
+  <use href="#hrt" transform="translate(221 387) rotate(-16)"/>
+  <use href="#zap" transform="translate(338 374) rotate(-4)"/>
+  <use href="#star" transform="translate(406 399)"/>
+</svg>

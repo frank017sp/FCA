@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0c0f0d">
+  <title>Pack do Alemão · O terror dos grupos de Zap chegou!</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2fc48'/%3E%3Cpath d='M19 3 6 18h9l-2 11 13-16h-9z'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-900-latin-aa01966de3.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/knewave-400-latin-6206682ebe.woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="reacoes.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.6Q6 2 8.35 3.25L21 10.6Q23 12 21 13.4L8.35 20.75Q6 22 6 19.4Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path stroke-width="2.8" d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline">
+        <span class="first">O terror dos grupos</span>
+        <span class="second">de Zap <em>chegou!<svg aria-hidden="true" viewBox="0 0 230 19" preserveAspectRatio="none"><path d="M2 12Q76 -1 211 3L228 6 174 7 204 9Q81 8 10 18L31 12Z"/></svg></em></span>
+        <svg class="sparks" aria-hidden="true" viewBox="0 0 60 64"><path d="M50 53Q28 47 3 46L1 32Q28 35 50 53ZM51 40Q30 24 21 9L34 3Q40 22 51 40ZM56 63Q39 59 18 64L15 55Q39 53 56 63Z"/></svg>
+      </h1>
+      <p class="lead">Memes, reações e a resenha do <strong>Alemão.</strong></p>
+      <div class="demo">
+        <div class="player" id="player">
+          <div class="crop">
+            <video id="clip" preload="auto" playsinline disablepictureinpicture disableremoteplayback poster="assets/capa.jpg" aria-label="Exemplo do meme em uma conversa de WhatsApp" aria-describedby="transcricao">
+              <source src="assets/alemao.mp4" type="video/mp4">
+              <track kind="captions" srclang="pt-BR" label="Português" src="assets/falas.vtt">
+              <a href="assets/alemao.mp4">Abrir o vídeo</a>
+            </video>
+            <button type="button" id="movie-hit" aria-label="Reproduzir vídeo com som" aria-controls="clip"></button>
+          </div>
+          <div class="timeline">
+            <span id="tapHint" hidden>Toque no vídeo pra ouvir</span>
+            <input type="range" id="position" min="0" max="9" value="0" step="0.01" aria-label="Posição do vídeo">
+            <span id="clock" aria-hidden="true">0:09</span>
+          </div>
+        </div>
+        <div class="sticker"><span aria-hidden="true">😂</span> Sem condição</div>
+        <svg class="laugh" viewBox="0 0 116 96" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 29Q8 3 34 4q29-1 28 26c-2 20-18 27-31 22S11 40 10 29Z"/>
+            <path d="M20 22l9 2-7 5m22-14-6 7 9-1M26 36q9 0 22-7c-1 14-12 20-22 7Z"/>
+            <path d="M45 61Q59 83 104 78m-15-9 18 9-15 13"/>
+          </g>
+        </svg>
+      </div>
+      <div id="transcricao" class="sr">Uma mensagem diz “Para com essas brincadeiras vey, kkkkkk, vc namora”. O vídeo responde “Eu no dia mais tranquilo”. O áudio diz “É madeira, mas é só isso. Quem tem que tomar vergonha na cara é você. Eu sou casado, você sabe que eu sou casado. Eu não vou largar minha família pra ficar com você.”</div>
+      <p class="price">A partir de <strong>R$ 9,90</strong></p>
+      <a class="cta" href="#packs">Quero meu pack <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <section class="part" id="ouvir" aria-labelledby="samples-heading">
+      <p class="kicker">01 <span>/</span> Dá o play</p>
+      <h2 id="samples-heading">Imagina isso no grupo.</h2>
+      <div class="samples">
+        <button type="button" class="sample" data-sound="casado" aria-pressed="false" aria-label="Ouvir reação Eu sou casado">
+          <video class="reaction" playsinline preload="none" width="64" height="64" poster="assets/casado.jpg" aria-hidden="true" tabindex="-1" src="assets/casado.mp4"></video>
+          <span class="voice"><strong>Eu sou casado!</strong><span class="wave" aria-hidden="true"></span></span>
+          <span class="duration">0:01</span><span class="listen"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+        <button type="button" class="sample" data-sound="ligando" aria-pressed="false" aria-label="Ouvir reação Fica me ligando não!">
+          <span class="reaction cover"><img src="assets/ligando.jpg" alt="" width="1280" height="720"></span>
+          <span class="voice"><strong>Fica me ligando não!</strong><span class="wave" aria-hidden="true"></span></span>
+          <span class="duration">0:35</span><span class="listen"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+        <button type="button" class="sample" data-sound="problema" aria-pressed="false" aria-label="Ouvir reação Cheio de problema">
+          <span class="reaction cover"><img src="assets/problema.jpg" alt="" width="1280" height="720"></span>
+          <span class="voice"><strong>Cheio de problema</strong><span class="wave" aria-hidden="true"></span></span>
+          <span class="duration">0:13</span><span class="listen"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <section class="part" id="packs" aria-labelledby="packs-heading">
+      <p class="kicker">02 <span>/</span> Escolhe o teu</p>
+      <h2 id="packs-heading">Qual é o seu<br>nível de <em>resenha?<svg viewBox="0 0 216 17" aria-hidden="true" preserveAspectRatio="none"><path d="M2 11 Q76 -3 208 3 L215 6 157 7 195 9 Q81 9 5 16 L24 11Z"/></svg></em></h2>
+      <fieldset aria-labelledby="packs-heading">
+        <label class="pack basic">
+          <input type="radio" name="pack" value="basic" checked>
+          <span class="pack-art" aria-hidden="true">
+            <span class="portrait"><img src="assets/casado.jpg" alt=""></span>
+            <span class="face">😂</span>
+            <svg viewBox="0 0 40 39"><path d="M7 32 18 0l7 3-14 29Zm8 1 19-19 5 6-22 16Zm5 4 17-6 .5 6-16 2Z"/></svg>
+          </span>
+          <strong>Pack Resenha</strong>
+          <span class="amount"><span>100</span> figurinhas com áudio</span>
+          <b><span>R$</span> 9,90</b>
+        </label>
+        <label class="pack full">
+          <input type="radio" name="pack" value="full">
+          <span class="pack-art" aria-hidden="true">
+            <span class="portrait"><img src="assets/ligando.jpg" alt=""></span>
+            <span class="face">🔥</span>
+            <svg viewBox="0 0 40 39"><path d="M7 32 18 0l7 3-14 29Zm8 1 19-19 5 6-22 16Zm5 4 17-6 .5 6-16 2Z"/></svg>
+          </span>
+          <strong>Pack Sem Limites</strong>
+          <span class="amount"><span>400</span> figurinhas com áudio</span>
+          <b><span>R$</span> 19,90</b>
+        </label>
+      </fieldset>
+      <p class="upgrade"><strong>+300 figurinhas</strong> por mais R$ 10
+        <svg aria-hidden="true" viewBox="0 0 64 34"><path d="M3 23Q46 37 57 5M42 10 57 4l3 16"/></svg>
+      </p>
+      <button type="button" class="cta" id="choose"><span>Quero o Pack Resenha</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </section>
+  </main>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
