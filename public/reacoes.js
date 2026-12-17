@@ -196,7 +196,7 @@ onEntry();
 const choose = document.querySelector('#choose');
 const selectedPack = () => document.querySelector('input[name="pack"]:checked').closest('label');
 function updateChoice() {
-  choose.querySelector('span').textContent = 'Quero o ' + selectedPack().querySelector('strong').textContent;
+  choose.querySelector('span').textContent = 'Quero minhas figurinhas';
 }
 document.querySelectorAll('input[name="pack"]').forEach(radio => radio.addEventListener('change',updateChoice));
 window.addEventListener('pageshow',updateChoice);
