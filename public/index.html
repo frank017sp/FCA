@@ -11,6 +11,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/knewave-400-latin-6206682ebe.woff2" crossorigin>
   <link rel="stylesheet" href="estilo.css">
   <script src="reacoes.js" defer></script>
+  <script src="medicao.js" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -123,6 +124,14 @@
       </div>
     </section>
   </main>
+  <button type="button" id="fca-privacy" aria-controls="fca-consent" aria-expanded="false">Preferências de cookies</button>
+  <aside id="fca-consent" aria-label="Cookies de publicidade" hidden>
+    <p>Podemos usar cookies do <a href="https://www.facebook.com/privacy/policies/cookies/" target="_blank" rel="noopener noreferrer">Pixel da Meta</a> para medir visitas e melhorar os anúncios? A compra funciona com qualquer escolha.</p>
+    <div>
+      <button type="button" data-ads="no">Recusar</button>
+      <button type="button" data-ads="yes">Aceitar</button>
+    </div>
+  </aside>
   <div id="notice" role="status" hidden></div>
 </body>
 </html>

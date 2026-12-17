@@ -1,0 +1,105 @@
+// O site é uma única página de produto. Hash, vídeo e escolha de pack não são novas visitas.
+// Início do checkout e pagamento são medidos separadamente na SyncPay.
+(() => {
+  'use strict';
+  const pixel = '814178168360082';
+  const preference = 'fca.ads.v1';
+  const panel = document.getElementById('fca-consent');
+  const change = document.getElementById('fca-privacy');
+  if (!panel || !change || panel.dataset.ready) return;
+  panel.dataset.ready = '1';
+
+  let sent = false;
+  // Deixar os dois botões de compra ao alcance enquanto a escolha está pendente.
+  const actions = Array.from(document.querySelectorAll('.cta'));
+  function placePanel() {
+    if (panel.hidden || window.innerWidth >= 1150) return;
+    const edge = window.innerHeight - panel.offsetHeight - 32;
+    panel.classList.toggle('dock-top', actions.some(action => {
+      const rect = action.getBoundingClientRect();
+      return rect.bottom > edge && rect.top < window.innerHeight;
+    }));
+  }
+  window.addEventListener('scroll', placePanel, {passive:true});
+  window.addEventListener('resize', placePanel);
+  window.addEventListener('load', placePanel);
+  let choice;
+  try { choice = localStorage.getItem(preference); } catch {}
+  if (navigator.globalPrivacyControl === true) choice = 'no';
+
+  function measure() {
+    if (choice !== 'yes' || document.visibilityState !== 'visible') return;
+    if (sent) return;
+    sent = true;
+    if (!window.fbq) {
+      const fbq = window.fbq = function () {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+        else fbq.queue.push(arguments);
+      };
+      if (!window._fbq) window._fbq = fbq;
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = '2.0';
+      fbq.queue = [];
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(script);
+    }
+    const fbq = window.fbq;
+    fbq('set', 'autoConfig', false, pixel);
+    fbq('init', pixel);
+    fbq('trackSingle', pixel, 'PageView');
+    fbq('trackSingle', pixel, 'ViewContent', {
+      content_name: 'Figurinhas com áudio do Wesley Alemão',
+      content_category: 'FCA',
+      content_ids: ['fca-wesley-alemao'],
+      content_type: 'product_group'
+    });
+  }
+
+  function apply(value, remember) {
+    if (navigator.globalPrivacyControl === true) value = 'no';
+    choice = value;
+    if (remember) {
+      try { localStorage.setItem(preference, value); } catch {}
+    }
+    panel.hidden = choice === 'yes' || choice === 'no';
+    placePanel();
+    change.setAttribute('aria-expanded', String(!panel.hidden));
+    if (choice !== 'yes') {
+      if (sent && window.fbq) window.fbq('consent', 'revoke');
+      for (const key of ['_fbp', '_fbc']) {
+        document.cookie = key + '=;Max-Age=0;Path=/;SameSite=Lax';
+        document.cookie = key + '=;Max-Age=0;Path=/;Domain=' + location.hostname + ';SameSite=Lax';
+      }
+      return;
+    }
+    if (sent && window.fbq) window.fbq('consent', 'grant');
+    measure();
+  }
+
+  for (const button of panel.querySelectorAll('[data-ads]')) {
+    button.addEventListener('click', () => apply(button.dataset.ads, true));
+  }
+  change.addEventListener('click', () => {
+    panel.hidden = false;
+    placePanel();
+    change.setAttribute('aria-expanded', 'true');
+    panel.querySelector('button').focus({preventScroll:true});
+  });
+  document.addEventListener('visibilitychange', measure);
+  window.addEventListener('storage', event => {
+    if (event.key === preference || event.key === null) apply(event.newValue, false);
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      try { apply(localStorage.getItem(preference), false); } catch {}
+    }
+  });
+  if (navigator.globalPrivacyControl === true) {
+    change.textContent = 'Cookies de anúncios desativados pelo navegador';
+    change.disabled = true;
+  }
+  apply(choice, false);
+})();
