@@ -1,5 +1,5 @@
 // O site é uma única página de produto. Hash, vídeo e escolha de pack não são novas visitas.
-// Início do checkout e pagamento são medidos separadamente na SyncPay.
+// Somente a SyncPay registra a geração do Pix e a compra aprovada.
 (() => {
   'use strict';
   const pixel = '814178168360082';
@@ -57,6 +57,23 @@
       content_type: 'product_group'
     });
   }
+
+  // O clique final é a passagem para o checkout. Não contar a abertura da seção #packs.
+  let lastCheckout = -Infinity;
+  const checkout = document.getElementById('choose');
+  checkout?.addEventListener('click', () => {
+    if (choice !== 'yes' || !sent || !window.fbq || document.visibilityState !== 'visible') return;
+    const now = performance.now();
+    if (now - lastCheckout < 2500) return;
+    lastCheckout = now;
+    window.fbq('trackSingle', pixel, 'InitiateCheckout', {
+      content_name: 'Figurinhas com áudio do Wesley Alemão',
+      content_category: 'FCA',
+      content_ids: ['fca-wesley-alemao'],
+      content_type: 'product_group',
+      num_items: 1
+    });
+  }, {capture:true});
 
   function apply(value, remember) {
     if (navigator.globalPrivacyControl === true) value = 'no';
