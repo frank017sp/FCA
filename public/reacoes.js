@@ -202,7 +202,5 @@ document.querySelectorAll('input[name="pack"]').forEach(radio => radio.addEventL
 window.addEventListener('pageshow',updateChoice);
 updateChoice();
 choose.addEventListener('click', () => {
-  const chosen = selectedPack();
-  notify(chosen.querySelector('strong').textContent + ' selecionado por ' +
-    chosen.querySelector('b').textContent + '.');
+  window.location.assign('https://link.syncpayments.com.br/DCLQgD');
 });
