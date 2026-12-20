@@ -194,7 +194,7 @@ showPosition();
 onEntry();
 
 const choose = document.querySelector('#choose');
-const selectedPack = () => document.querySelector('input[name="pack"]:checked').closest('label');
+const selectedPack = () => document.querySelector('input[name="pack"]:checked').value;
 function updateChoice() {
   choose.querySelector('span').textContent = 'Quero minhas figurinhas';
 }
@@ -202,5 +202,8 @@ document.querySelectorAll('input[name="pack"]').forEach(radio => radio.addEventL
 window.addEventListener('pageshow',updateChoice);
 updateChoice();
 choose.addEventListener('click', () => {
-  window.location.assign('https://link.syncpayments.com.br/DCLQgD');
+  const checkout = selectedPack() === 'full'
+    ? 'https://link.syncpayments.com.br/aNzafv'
+    : 'https://link.syncpayments.com.br/DCLQgD';
+  window.location.assign(checkout);
 });
