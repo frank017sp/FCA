@@ -119,8 +119,8 @@ document.querySelectorAll('.sample').forEach(button => {
   const key = button.dataset.sound;
   const preview = button.querySelector('video.reaction');
   const useVideo = preview && !reduceMotion.matches && preview.canPlayType('video/mp4');
-  const media = useVideo ? preview : new Audio('assets/' + key + '.mp3');
-  media.preload = useVideo ? 'none' : 'metadata';
+  const media = useVideo ? preview : new Audio();
+  media.preload = 'none';
   const timer = button.querySelector('.duration');
   const originalTime = timer.textContent;
   const wave = button.querySelector('.wave');
@@ -164,6 +164,7 @@ document.querySelectorAll('.sample').forEach(button => {
       return;
     }
     const token = claim(item);
+    if (!useVideo && !media.src) media.src = 'assets/' + key + '.mp3';
     try { await media.play(); }
     catch (error) {
       if (session === token && error.name !== 'AbortError') {
@@ -180,6 +181,16 @@ if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting && current === hero && !clip.paused) release(false);
   }).observe(player);
+  // O segundo exemplo só precisa do primeiro quadro quando entra na tela.
+  const demo = document.querySelector('video[controls]');
+  if (demo) {
+    const visible = new IntersectionObserver(([entry], observer) => {
+      if (entry.intersectionRatio < 0.25) return;
+      observer.disconnect();
+      demo.preload = 'metadata';
+    }, {threshold: 0.25});
+    visible.observe(demo);
+  }
 }
 function onEntry() {
   if (started || document.hidden || location.hash === '#packs' || location.hash === '#ouvir') return;

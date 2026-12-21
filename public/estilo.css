@@ -5,6 +5,7 @@
 :root{color-scheme:dark;--lime:#c1fc45;--paper:#f7f8ef;--ink:#0c0f0d;--muted:#b7bfb8;--rule:#363e37;--column:520px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--ink)}
+html:has(#packs:target){scroll-behavior:auto}
 body{margin:0;font:500 18px/1.35 Barlow,Arial,sans-serif;color:var(--paper);background:radial-gradient(ellipse 680px 480px at 50% 350px,#6ea33122,transparent 84%);isolation:isolate}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/rabiscos.svg) center top/448px auto;opacity:.082;mask-image:linear-gradient(to right,#000 0%,#0008 calc(50% - 310px),#0001 calc(50% - 205px),#0001 calc(50% + 205px),#0008 calc(50% + 310px),#000 100%)}
 button,input{font:inherit;color:inherit;cursor:pointer}

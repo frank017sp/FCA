@@ -30,7 +30,7 @@
       <div class="demo">
         <div class="player" id="player">
           <div class="crop">
-            <video id="clip" preload="auto" playsinline disablepictureinpicture disableremoteplayback poster="assets/capa.jpg" aria-label="Exemplo do meme em uma conversa de WhatsApp" aria-describedby="transcricao">
+            <video id="clip" preload="none" playsinline disablepictureinpicture disableremoteplayback poster="assets/capa.jpg" aria-label="Exemplo do meme em uma conversa de WhatsApp" aria-describedby="transcricao">
               <source src="assets/alemao.mp4" type="video/mp4">
               <track kind="captions" srclang="pt-BR" label="Português" src="assets/falas.vtt">
               <a href="assets/alemao.mp4">Abrir o vídeo</a>
@@ -66,12 +66,12 @@
           <span class="duration">0:01</span><span class="listen"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
         </button>
         <button type="button" class="sample" data-sound="ligando" aria-pressed="false" aria-label="Ouvir reação Fica me ligando não!">
-          <span class="reaction cover"><img src="assets/ligando.jpg" alt="" width="1280" height="720"></span>
+          <span class="reaction cover"><img src="assets/ligando.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"></span>
           <span class="voice"><strong>Fica me ligando não!</strong><span class="wave" aria-hidden="true"></span></span>
           <span class="duration">0:35</span><span class="listen"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
         </button>
         <button type="button" class="sample" data-sound="problema" aria-pressed="false" aria-label="Ouvir reação Cheio de problema">
-          <span class="reaction cover"><img src="assets/problema.jpg" alt="" width="1280" height="720"></span>
+          <span class="reaction cover"><img src="assets/problema.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="low"></span>
           <span class="voice"><strong>Cheio de problema</strong><span class="wave" aria-hidden="true"></span></span>
           <span class="duration">0:13</span><span class="listen"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
         </button>
@@ -112,7 +112,7 @@
     <section class="part" aria-labelledby="proof-heading" style="padding-top:0;border-top:0">
       <div class="demo" style="margin-top:24px">
         <div class="player">
-          <video controls playsinline preload="metadata" aria-label="Demonstração das figurinhas com áudio" style="display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#0e0e10">
+          <video controls playsinline preload="none" aria-label="Demonstração das figurinhas com áudio" style="display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#0e0e10">
             <source src="assets/VIDEO%20ALEM%C3%83O%206.mp4" type="video/mp4">
           </video>
         </div>
