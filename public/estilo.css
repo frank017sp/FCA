@@ -153,9 +153,17 @@ fieldset{min-width:0;border:0;padding:0;display:grid;grid-template-columns:repea
 
 /* Preferências de medição */
 #fca-privacy{display:block;margin:0 auto 28px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-size:15px}
-#fca-consent{width:min(500px,calc(100% - 32px));margin:-16px auto 28px;text-align:left;font-size:15px;line-height:1.4;color:var(--paper)}
-#fca-consent p{margin:0 0 10px;font:inherit;letter-spacing:normal;text-transform:none}
-#fca-consent a{color:var(--lime);text-decoration:underline;text-underline-offset:2px}
-#fca-consent div{display:flex;gap:10px}
-#fca-consent button{flex:1;min-height:40px;padding:6px;border-radius:10px;font-weight:800;font-size:15px;background:#26301f;color:var(--lime);border:1px solid #7d994c}
+#fca-consent{position:fixed;z-index:3;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(396px,100% - 20px);max-height:65vh;overflow:auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;padding:8px 9px 8px 12px;border:1px solid #485140;border-radius:14px;background:#151a16;color:var(--paper);box-shadow:0 3px 18px #0007;text-align:left;font-size:14px;line-height:1.25}
+#fca-consent summary{list-style:none;cursor:pointer}
+#fca-consent summary::-webkit-details-marker{display:none}
+#fca-consent summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+#fca-consent details[open],#fca-consent details[open]+div{grid-column:1/-1}
+#fca-consent p{margin:9px 0 0;line-height:1.4;color:var(--muted)}
+#fca-consent a,#fca-consent summary span{color:var(--lime);text-decoration:underline;text-underline-offset:2px}
+#fca-consent div{display:flex;gap:6px}
+#fca-consent button{flex:1;min-width:66px;min-height:40px;padding:6px 8px;border-radius:9px;font-weight:800;font-size:14px;background:#26301f;color:var(--lime);border:1px solid #7d994c}
 #fca-consent button:hover,#fca-consent button:focus-visible{background:var(--lime);color:var(--ink)}
+#fca-consent.dock-top{bottom:auto;top:max(10px,env(safe-area-inset-top))}
+body:has(#fca-consent:not([hidden])){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(min-width:1100px){#fca-consent{left:auto;right:16px;transform:none}}
+@media(max-width:339px){#fca-consent{grid-template-columns:1fr}}

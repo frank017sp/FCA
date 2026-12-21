@@ -8,6 +8,22 @@
   const change = document.getElementById('fca-privacy');
   if (!panel || !change || panel.dataset.ready) return;
   panel.dataset.ready = '1';
+  const details = panel.querySelector('details');
+  const actions = Array.from(document.querySelectorAll('.cta'));
+  function positionNotice() {
+    if (panel.hidden) return;
+    const box = panel.getBoundingClientRect();
+    const edge = window.innerHeight - box.height - 22;
+    panel.classList.toggle('dock-top', actions.some(action => {
+      const rect = action.getBoundingClientRect();
+      return rect.left < box.right && rect.right > box.left &&
+        rect.bottom > edge && rect.top < window.innerHeight;
+    }));
+  }
+  window.addEventListener('scroll', positionNotice, {passive:true});
+  window.addEventListener('resize', positionNotice);
+  window.addEventListener('load', positionNotice);
+  details.addEventListener('toggle', positionNotice);
 
   let sent = false;
   let choice;
@@ -68,9 +84,11 @@
     if (remember) {
       try { localStorage.setItem(preference, value); } catch {}
     }
-    panel.hidden = true;
-    change.setAttribute('aria-expanded', 'false');
-    if (remember) change.focus();
+    panel.hidden = choice === 'yes' || choice === 'no';
+    details.open = false;
+    change.setAttribute('aria-expanded', String(!panel.hidden));
+    positionNotice();
+    if (remember) change.focus({preventScroll:true});
     if (choice !== 'yes') {
       if (sent && window.fbq) window.fbq('consent', 'revoke');
       for (const key of ['_fbp', '_fbc']) {
@@ -88,8 +106,12 @@
   }
   change.addEventListener('click', () => {
     panel.hidden = !panel.hidden;
+    details.open = false;
     change.setAttribute('aria-expanded', String(!panel.hidden));
-    if (!panel.hidden) panel.scrollIntoView({block: 'nearest'});
+    if (!panel.hidden) {
+      positionNotice();
+      panel.querySelector('summary').focus({preventScroll:true});
+    }
   });
   document.addEventListener('visibilitychange', measure);
   window.addEventListener('storage', event => {
