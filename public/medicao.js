@@ -10,19 +10,6 @@
   panel.dataset.ready = '1';
 
   let sent = false;
-  // Deixar os dois botões de compra ao alcance enquanto a escolha está pendente.
-  const actions = Array.from(document.querySelectorAll('.cta'));
-  function placePanel() {
-    if (panel.hidden || window.innerWidth >= 1150) return;
-    const edge = window.innerHeight - panel.offsetHeight - 32;
-    panel.classList.toggle('dock-top', actions.some(action => {
-      const rect = action.getBoundingClientRect();
-      return rect.bottom > edge && rect.top < window.innerHeight;
-    }));
-  }
-  window.addEventListener('scroll', placePanel, {passive:true});
-  window.addEventListener('resize', placePanel);
-  window.addEventListener('load', placePanel);
   let choice;
   try { choice = localStorage.getItem(preference); } catch {}
   if (navigator.globalPrivacyControl === true) choice = 'no';
@@ -81,9 +68,9 @@
     if (remember) {
       try { localStorage.setItem(preference, value); } catch {}
     }
-    panel.hidden = choice === 'yes' || choice === 'no';
-    placePanel();
-    change.setAttribute('aria-expanded', String(!panel.hidden));
+    panel.hidden = true;
+    change.setAttribute('aria-expanded', 'false');
+    if (remember) change.focus();
     if (choice !== 'yes') {
       if (sent && window.fbq) window.fbq('consent', 'revoke');
       for (const key of ['_fbp', '_fbc']) {
@@ -100,10 +87,9 @@
     button.addEventListener('click', () => apply(button.dataset.ads, true));
   }
   change.addEventListener('click', () => {
-    panel.hidden = false;
-    placePanel();
-    change.setAttribute('aria-expanded', 'true');
-    panel.querySelector('button').focus({preventScroll:true});
+    panel.hidden = !panel.hidden;
+    change.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) panel.scrollIntoView({block: 'nearest'});
   });
   document.addEventListener('visibilitychange', measure);
   window.addEventListener('storage', event => {
