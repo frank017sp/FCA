@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin">
   <meta name="theme-color" content="#0c0f0d">
   <title>Pack do Alemão · O terror dos grupos de Zap chegou!</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2fc48'/%3E%3Cpath d='M19 3 6 18h9l-2 11 13-16h-9z'/%3E%3C/svg%3E">
@@ -126,6 +127,7 @@
   </main>
   <button type="button" id="fca-privacy" aria-controls="fca-consent" aria-expanded="false">Preferências de cookies</button>
   <aside id="fca-consent" aria-label="Cookies de publicidade" hidden>
+    <p>Usamos o <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">Web Analytics da Vercel</a> para contar visitas sem cookies. A escolha abaixo vale apenas para os cookies de anúncios.</p>
     <p>Podemos usar cookies do <a href="https://www.facebook.com/privacy/policies/cookies/" target="_blank" rel="noopener noreferrer">Pixel da Meta</a> para medir visitas e melhorar os anúncios? A compra funciona com qualquer escolha.</p>
     <div>
       <button type="button" data-ads="no">Recusar</button>
@@ -133,5 +135,26 @@
     </div>
   </aside>
   <div id="notice" role="status" hidden></div>
+  <script>
+    // Contagem da página publicada, separada do consentimento para publicidade.
+    (() => {
+      if (location.hostname !== 'perolardoalemao.vercel.app' ||
+          navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+      window.va = window.va || function () {
+        (window.vaq = window.vaq || []).push(arguments);
+      };
+      let counted = false;
+      window.va('beforeSend', event => {
+        if (counted) return null;
+        counted = true;
+        // A página é única. Não enviar parâmetros, identificadores de clique ou âncoras.
+        return {...event, url: location.origin + '/'};
+      });
+      const script = document.createElement('script');
+      script.src = '/_vercel/insights/script.js';
+      script.async = true;
+      document.head.appendChild(script);
+    })();
+  </script>
 </body>
 </html>
